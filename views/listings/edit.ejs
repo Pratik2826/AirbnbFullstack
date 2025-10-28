@@ -1,0 +1,59 @@
+<% layout("/layouts/boilerplate"); -%>
+<body>
+    <h1>Edit Your listing</h1>
+    <form method="POST" action="/listings/<%= showdata._id %>/edit?_method=PUT" novalidate class="needs-validation">
+
+        <div>
+            <label for="title" class="form-label">Title:</label>
+            <input type="text" name="listing[title]" id="title" value="<%= showdata.title %>" class="form-control" required>
+
+            <br>
+        </div>
+        
+        <div>
+            <label for="description" class="form-label">Description:</label>
+            <input type="text" name="listing[description]" id="title" value="<%= showdata.description %>" class="form-control" required>
+            <br>
+        </div>
+        
+
+       
+
+
+
+
+        <!-- Image fields -->
+        <div>
+            <label for="image-filename" class="form-label">Image Filename:</label>
+            <input type="text" name="listing[image][filename]" id="image-filename" value="<%= showdata.image.filename %>" required class="form-control" required>
+            <br>
+        </div>
+        
+        <div>
+            <label for="image-url" class="form-label">Image URL:</label>
+            <input type="url" name="listing[image][url]" id="image-url" value="<%= showdata.image.url %>" required class="form-control" required>
+            <br>
+        </div>
+        
+
+        <div>
+            <label for="price" class="form-label">Price:</label>
+            <input type="number" name="listing[price]" id="price" value="<%= showdata.price %>" class="form-control" required>
+            <br>
+        </div>
+        
+        <div>
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" name="listing[location]" id="location" value="<%= showdata.location %>" class="form-control" required>
+            <br>
+        </div>
+
+        <div>
+            <label for="country" class="form-label">Country:</label>
+            <input type="text" name="listing[country]" id="country" value="<%= showdata.country %>" class="form-control" required>
+            <br>
+        </div>
+
+        <button type="submit">Edit</button>
+    </form>
+</body>

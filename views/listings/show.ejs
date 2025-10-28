@@ -1,0 +1,97 @@
+<% layout("/layouts/boilerplate"); -%>
+  <div class="row">
+    <div class="col-8 offset-2">
+
+
+      <body>
+        <h1>
+          <%=showdata.title%>
+        </h1>
+
+        <div class="card listing-card">
+          <img src="<%= showdata.image.url %>" class="card-img-top " alt="...">
+          <div class="card-body">
+            <p class="card-text">
+              <li>
+                <%=showdata.description%>
+              </li>
+              <li> &#8377; <%= showdata.price.toLocaleString("en-IN") %>
+              </li>
+              <li>
+                <%=showdata.location%>
+              </li>
+              <li>
+                <%=showdata.country%>
+              </li>
+              <br>
+              <br>
+
+
+            <div class="edit">
+              <a href="/listings/<%= showdata._id %>/edit" class="btn btn-dark edit-btn col-1 row-1"
+                style=" background-color: red;">Edit</a>
+              <br>
+              <br>
+
+              <form action="/listings/<%= showdata._id %>?_method=DELETE" method="POST">
+                <button type="submit" class="btn btn-dark row-1 ">Delete</button>
+              </form>
+
+            </div>
+            </p>
+
+
+            <hr>
+
+            <h4>Leave a Review</h4>
+
+            <form action="/listings/<%=showdata.id %>/reviews" method="post" novalidate class="needs-validation">
+              <div>
+                <label for="rating" class="form-label">Rating</label>
+                <input type="range" min="1" max="5" id="rating" name="review[rating]">
+              </div>
+
+              <!-- textarea -->
+              <div>
+                <label for="comment" class="form-label">Comment</label>
+                <textarea name="review[comment]" id="comment" class="form-control" required></textarea>
+
+              </div>
+
+              <br>
+              <button class="btn btn-outline-dark">Submit</button>
+            </form>
+
+            <hr>
+            
+            <h4>All Reviews</h4>
+            <% if (showdata.reviews && showdata.reviews.length> 0) { %>
+              <ul>
+                <% showdata.reviews.forEach(function(review) { %>
+                  <div class="card mb-3" style="background-color: rgb(253, 252, 252);">
+                    <div class="card-body">
+                      <h5 class="card-title">John Doe</h5>
+                      <p class="card-text"> <%= review.comment%> </p>
+                      <p class="card-text"> <%= review.rating%> stars </p>
+                    </div>
+                    <form action="/listings/<%= showdata._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST" class="mb-3">
+    <button class="btn btn-sm btn-dark" style="margin-left: 10px;">Delete</button>
+</form>
+
+
+                  </div>
+
+
+                  <% }) %>
+              </ul>
+              <% } else { %>
+                <p>No reviews yet.</p>
+              <% } %>
+
+
+
+          </div>
+        </div>
+      </body>
+    </div>
+  </div>

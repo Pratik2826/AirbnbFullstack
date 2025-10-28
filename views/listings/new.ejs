@@ -1,0 +1,69 @@
+<% layout("/layouts/boilerplate"); -%>
+<body>
+    <br><br>
+    <h1>New Listing</h1>
+    <form action="/listings" method="POST" novalidate class="needs-validation">
+
+        <div>
+            <label for="title" class="form-label">Title:</label>
+            <input type="text" name="listing[title]" id="title" placeholder="Title" required class="form-control">
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Title</div>
+            <br>
+        </div>
+       
+        <div>
+            <label for="description" class="form-label">Description:</label>
+            <textarea name="listing[description]" id="description" placeholder="Enter Your Description" class="form-control" required></textarea>
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Description</div>
+            <br>
+    
+        </div>
+        
+        <!-- Image fields -->
+         <div>
+            <label for="image-filename" class="form-label">Image Filename:</label>
+            <input type="text" name="listing[image][filename]" id="image-filename" placeholder="Filename" value="defaultImage" required class="form-control">
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Image Name</div>
+            <br>
+         </div>
+        
+         <div>
+            <label for="image-url" class="form-label">Image URL:</label>
+            <input type="url" name="listing[image][url]" id="image-url" placeholder="Enter Image URL" class="form-control" required>
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Image URL</div>
+            <br>
+         </div>
+        
+        <div>
+            <label for="price" class="form-label">Price:</label>
+            <input type="number" name="listing[price]" id="price" placeholder="Price" class="form-control"  required>
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Price</div>
+            <br>
+        </div>
+        
+        <div>
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" name="listing[location]" id="location" placeholder="Location" class="form-control" required>
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Location</div>
+            <br>
+        </div>
+
+        <div>
+            <label for="country" class="form-label">Country:</label>
+            <input type="text" name="listing[country]" id="country" placeholder="Country" class="form-control" required>
+            <div class="valid-feedback">Looks Good!</div>
+            <div class="invalid-feedback">Please Enter A Country</div>
+            <br>
+        </div>
+        
+
+        <button type="submit" class="btn btn-dark">Add</button>
+    </form>
+    <br><br>
+</body>

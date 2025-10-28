@@ -1,0 +1,73 @@
+  body {
+   display: flex;
+   flex-direction: column;
+ } 
+
+ .navbar {
+    height: 5rem;
+    background-color: white;
+ }
+
+ .fa-compass {
+    color: red;
+    font-size: 2rem;
+ }
+
+ .nav-link {
+    color: #222222 !important;
+ }
+
+ .footer {
+    text-align: center;
+    background-color: rgb(234, 233, 233);
+ }
+
+ .footer-social-media {
+   margin: 1rem;
+   margin-top: 1rem;
+   font-size: 1.5rem;
+ }
+
+ .footer-pri {
+   display: flex;
+   text-align: center;
+   justify-content: center;
+   gap: 1rem;
+ }
+
+
+.listing-card{
+   border: none !important;
+   margin-top: 1rem;
+   margin-bottom: 2rem;
+
+}
+.card-img-top{
+  border-radius: 1rem !important;
+  width: 100% !important;
+  object-fit: cover !important;
+
+}
+
+.listing-link{
+   text-decoration: none;
+}
+/* .card-body{
+    padding: 0 !important; 
+} */
+.card-text{
+   font-weight: 400px !important;
+}
+
+.card-img-overlay {
+   opacity: 0;
+}
+
+.card-img-overlay:hover{
+   opacity: 0.2;
+   background-color: white;
+}
+
+#design {
+   border: 2 px solid black;
+}
