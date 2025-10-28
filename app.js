@@ -29,9 +29,6 @@ app.listen(8080, () => {
     console.log("Listening on 8080");
 });
 
-app.get("/", (req, res) => {
-    res.send("Listening on 8080");
-});
 
 // app.get("/testlisting", async (req, res) => {
 //     let samplelisting = new Listing({
@@ -56,7 +53,7 @@ app.get("/", (req, res) => {
 
 
 // index route 
-app.get("/listings", async (req, res) => {
+app.get("/", async (req, res) => {
     const alllistings = await Listing.find({});
     res.render("listings/index.ejs",{alllistings});
       
